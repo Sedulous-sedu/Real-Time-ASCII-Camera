@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Real-time ASCII camera with Matrix-style terminal aesthetic">
+    <title>ASCII Camera | Matrix Vision</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">
+                <span class="bracket">[</span>
+                ASCII VISION
+                <span class="bracket">]</span>
+            </h1>
+            <p class="subtitle">REAL-TIME VIDEO PROCESSING</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- ASCII Output Display -->
+            <div class="ascii-display-wrapper">
+                <pre id="asciiOutput" class="ascii-output"></pre>
+            </div>
+
+            <!-- Hidden Video Element -->
+            <video id="video" autoplay playsinline style="display: none;"></video>
+            
+            <!-- Hidden Canvas for Processing -->
+            <canvas id="hiddenCanvas" style="display: none;"></canvas>
+
+            <!-- Controls -->
+            <div class="controls">
+                <div class="control-group">
+                    <label for="resolutionSlider">Resolution:</label>
+                    <input type="range" id="resolutionSlider" min="40" max="200" value="100" step="10">
+                    <span id="resolutionValue" class="value-display">100</span>
+                </div>
+                
+                <div class="control-group">
+                    <label for="contrastSlider">Contrast:</label>
+                    <input type="range" id="contrastSlider" min="0.5" max="2" value="1" step="0.1">
+                    <span id="contrastValue" class="value-display">1.0</span>
+                </div>
+                
+                <div class="control-group">
+                    <label for="brightnessSlider">Brightness:</label>
+                    <input type="range" id="brightnessSlider" min="0" max="100" value="0" step="5">
+                    <span id="brightnessValue" class="value-display">0</span>
+                </div>
+
+                <button id="toggleButton" class="toggle-btn">
+                    <span class="btn-icon">►</span>
+                    <span class="btn-text">START CAMERA</span>
+                </button>
+            </div>
+
+            <!-- Status Display -->
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-label">STATUS:</span>
+                    <span id="statusText" class="status-value">OFFLINE</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">FPS:</span>
+                    <span id="fpsCounter" class="status-value">0</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">CHARS:</span>
+                    <span id="charCount" class="status-value">0</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Press <kbd>SPACE</kbd> to toggle · <kbd>R</kbd> to reset settings</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
